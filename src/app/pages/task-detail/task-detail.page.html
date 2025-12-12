@@ -1,0 +1,29 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Detalles</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding" *ngIf="task">
+  
+  <div class="detail-card">
+    <h1>{{ task.title }}</h1>
+    
+    <ion-chip [color]="task.isCompleted ? 'success' : 'warning'">
+      <ion-label>{{ task.isCompleted ? 'Completada' : 'Pendiente' }}</ion-label>
+    </ion-chip>
+
+    <ion-chip outline color="secondary">
+      <ion-icon name="pricetag"></ion-icon>
+      <ion-label>{{ task.type }}</ion-label>
+    </ion-chip>
+
+    <hr>
+    <h3>Descripción:</h3>
+    <p>{{ task.description || 'Sin descripción' }}</p>
+  </div>
+
+</ion-content>
